@@ -4,6 +4,7 @@
     const result=Object.fromEntries(trip.friends.map(f=>[f.id,0]));
     for(const e of trip.expenses){
       result[e.payer]+=e.amount;
+      if(e.shares){for(const [id,share] of Object.entries(e.shares))result[id]-=share;continue;}
       const people=trip.friends.filter(f=>e.between.includes(f.id));
       const share=Math.floor(e.amount/people.length), extra=e.amount%people.length;
       people.forEach((f,i)=>result[f.id]-=share+(i<extra?1:0));

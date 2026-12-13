@@ -1,0 +1,50 @@
+-- Run as a transaction; every test row is rolled back. No trip code is printed.
+begin;
+set local role anon;
+do $$
+declare
+  a jsonb; b jsonb; r jsonb; code_a text; code_b text;
+  asha text; ravi text; meera text; outsider text; expense_id text;
+  failed boolean; v bigint;
+begin
+  a:=public.trip_api('create',null,'{"name":"Acceptance Goa","selfName":"Asha"}');
+  code_a:=a->>'id';asha:=a->>'newFriendId';
+  assert length(code_a)=64;
+  b:=public.trip_api('create',null,'{"name":"Isolated trip","selfName":"Outsider"}');
+  code_b:=b->>'id';outsider:=b->>'newFriendId';
+  assert code_a<>code_b;
+  a:=public.trip_api('add_friend',code_a,'{"name":"Ravi"}',(a->>'version')::bigint);ravi:=a->>'newFriendId';
+  a:=public.trip_api('add_friend',code_a,'{"name":"Meera"}',(a->>'version')::bigint);meera:=a->>'newFriendId';
+  a:=public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Hotel','amount',3000,'payer',asha,'between',jsonb_build_array(asha,ravi,meera)),(a->>'version')::bigint);
+  expense_id:=a->'expenses'->0->>'id';
+  a:=public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Dinner','amount',600,'payer',ravi,'between',jsonb_build_array(asha,ravi,meera)),(a->>'version')::bigint);
+  assert jsonb_array_length(a->'expenses')=2;
+  r:=public.trip_api('get',code_a);
+  assert (select (x->'shares'->>asha)::integer=1000 from jsonb_array_elements(r->'expenses') x where x->>'purpose'='Hotel');
+  assert (select (x->'shares'->>ravi)::integer=200 from jsonb_array_elements(r->'expenses') x where x->>'purpose'='Dinner');
+  a:=public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Snacks','amount',100,'payer',asha,'between',jsonb_build_array(meera,ravi,asha)),(a->>'version')::bigint);
+  select x into r from jsonb_array_elements(a->'expenses') x where x->>'purpose'='Snacks';
+  assert (r->'shares'->>asha)::integer=34;
+  assert (r->'shares'->>ravi)::integer=33;
+  assert (r->'shares'->>meera)::integer=33;
+  failed:=false;begin perform public.trip_api('get');exception when others then failed:=true;end;assert failed,'Missing code allowed';
+  failed:=false;begin perform public.trip_api('get',repeat('0',64));exception when others then failed:=true;end;assert failed,'Wrong code allowed';
+  failed:=false;begin perform 1 from public.trips;exception when insufficient_privilege then failed:=true;end;assert failed,'Direct table listing allowed';
+  failed:=false;begin perform public.trip_api('add_friend',code_a,'{"name":"Stale"}',0);exception when others then failed:=true;end;assert failed,'Stale write allowed';
+  failed:=false;begin perform public.trip_api('add_friend',code_a,'{"name":" asha "}',(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Duplicate name allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Bad','amount',99,'payer',outsider,'between',jsonb_build_array(asha)),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Cross-trip payer allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Bad','amount',99,'payer',asha,'between',jsonb_build_array(outsider)),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Cross-trip participant allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_b,jsonb_build_object('id',expense_id,'purpose','Hijack','amount',99,'payer',outsider,'between',jsonb_build_array(outsider)),0);exception when others then failed:=true;end;assert failed,'Cross-trip edit allowed';
+  failed:=false;begin perform public.trip_api('delete_expense',code_b,jsonb_build_object('id',expense_id),0);exception when others then failed:=true;end;assert failed,'Cross-trip delete allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Bad','amount',1.5,'payer',asha,'between',jsonb_build_array(asha)),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Decimal allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Bad','amount',100,'payer',asha,'between','[]'::jsonb),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Empty split allowed';
+  failed:=false;begin perform public.trip_api('save_expense',code_a,jsonb_build_object('purpose','Bad','amount',100,'payer',asha,'between',jsonb_build_array(asha,asha)),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Duplicate split allowed';
+  failed:=false;begin perform public.trip_api('remove_friend',code_a,jsonb_build_object('id',asha),(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Used friend removed';
+  failed:=false;begin perform public.trip_api('delete_trip',code_a,'{}',(a->>'version')::bigint);exception when others then failed:=true;end;assert failed,'Whole trip deleted';
+  r:=public.trip_api('get',code_a);assert r->'expenses'=a->'expenses','Rejected writes changed data';
+  a:=public.trip_api('save_expense',code_a,jsonb_build_object('id',expense_id,'purpose','Hotel updated','amount',6000,'payer',asha,'between',jsonb_build_array(asha,ravi,meera)),(a->>'version')::bigint);
+  assert (select (x->'shares'->>asha)::integer=2000 from jsonb_array_elements(a->'expenses') x where x->>'purpose'='Hotel updated');
+  a:=public.trip_api('delete_expense',code_a,jsonb_build_object('id',expense_id),(a->>'version')::bigint);assert jsonb_array_length(a->'expenses')=2;
+  a:=public.trip_api('rename_trip',code_a,'{"name":"Renamed Goa"}',(a->>'version')::bigint);assert a->>'name'='Renamed Goa';
+end $$;
+rollback;
