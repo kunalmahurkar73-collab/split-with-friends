@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error states — Split with friends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B1DF0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6829F5',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EFE9FE',
+        'on-primary-soft': '#370095',
+        'secondary': '#4F6600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CEFF36',
+        'on-secondary-container': '#161F00',
+        'surface': '#FAF9F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F0',
+        'surface-container': '#EFEEEA',
+        'surface-container-high': '#E9E8E4',
+        'on-surface': '#1B1C1A',
+        'on-surface-variant': '#494456',
+        'outline': '#7A7488',
+        'outline-variant': '#DFDDD5',
+        'success': '#147A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F7EE',
+        'on-success-container': '#0E5735',
+        'error': '#B02D1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECE9',
+        'on-error-container': '#7A1B0E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-page': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="px-gutter-page pt-gutter-page pb-gutter-base flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface inline-flex items-center justify-center hover:bg-surface-container-low active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Split with friends</p>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Error states</h1>
+      </div>
+    </header>
+
+    <main class="px-gutter-page flex flex-col gap-gutter-lg">
+      <!-- Error State 1: Trip not found -->
+      <!-- COMPONENT: card-action -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-xl flex flex-col items-center text-center gap-gutter-base">
+        <div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg">search_off</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trip not found</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">This trip link may have expired or been deleted by the organizer.</p>
+        </div>
+        <div class="w-full flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-lg rounded-full bg-primary text-on-primary font-headline text-title-md inline-flex items-center justify-center hover:bg-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="title-md">Create a new trip</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Error State 2: No internet, try again -->
+      <!-- COMPONENT: card-action -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-xl flex flex-col items-center text-center gap-gutter-base">
+        <div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg">wifi_off</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No internet, try again</h2>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">We couldn&#39;t sync your latest expenses. Check your mobile data or Wi-Fi and retry.</p>
+        </div>
+        <div class="w-full flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[48px] px-gutter-lg rounded-full bg-primary-soft text-on-primary-soft font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-primary hover:text-on-primary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined">refresh</span>
+            <span data-design-text-token="label-lg">Try again</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

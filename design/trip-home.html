@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip home — Split with friends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B1DF0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6829F5',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EFE9FE',
+        'on-primary-soft': '#370095',
+        'secondary': '#4F6600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CEFF36',
+        'on-secondary-container': '#161F00',
+        'surface': '#FAF9F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F0',
+        'surface-container': '#EFEEEA',
+        'surface-container-high': '#E9E8E4',
+        'on-surface': '#1B1C1A',
+        'on-surface-variant': '#494456',
+        'outline': '#7A7488',
+        'outline-variant': '#DFDDD5',
+        'success': '#147A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F7EE',
+        'on-success-container': '#0E5735',
+        'error': '#B02D1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FDECE9',
+        'on-error-container': '#7A1B0E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-page': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="px-gutter-page pt-gutter-page pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">call_split</span>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Split with friends</p>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Goa Beach Trip</h1>
+        </div>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Trip settings" class="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface inline-flex items-center justify-center hover:bg-surface-container-low active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">tune</span>
+      </button>
+    </header>
+
+    <main class="px-gutter-page flex flex-col gap-gutter-lg">
+      <!-- Hero Lime Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="filled" class="bg-secondary-container text-on-secondary-container rounded-2xl p-gutter-page flex flex-col gap-gutter-base">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm opacity-85">Total spent · Oct 18–21</p>
+            <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums mt-1">₹24,850</p>
+            <p data-design-text-token="body-md" class="text-body-md mt-1 opacity-90 tabular-nums">₹4,970 per person · 5 friends</p>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+            <div class="flex -space-x-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt7Nd3L07TUZKvmtM4b78E4VRsDdYEPDH-jXPatW4uh7oDjxmU4JSdqoEmtVJrHQopBKMcfPqTACN_iugvSe_SYhYn4ixd3B_HHIzlpZh9rIF2Ln_4YykexrjE-76hgSCaLfFAmRwn9wtBWaJR27YL0oiJFZLxlaxeZnCvUGsXX1L3kSsVMhYRYtYS5PyPrOxrsKHIWhmf_NcgxY5Tzewn0IgIXBNWjyn6g051X9ptVhco2-WH7Q" alt="Aarav" class="w-9 h-9 rounded-full object-cover border-2 border-secondary-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoW0S8AFWOZuZtcRJxE-FDFbLJVj2Mj9dNG3voRs7CnDM16VxoiYJNAoW6GKIp_64UrUa3DuBEj4Vrc6ZFR0HsRVaK2Mdi6B-OLvU6gyVyVM-0wr4NEdBZuTX70lv7VhwQiNqTnPHm3rELbfecxtWjOG5kFgzqzPGMY1DNKfZ8PFtk20IQtWAZXrKPouHwSLYlykKvuf8R9csfB9BgILicNDRWrBoIswwsPn34rVIrlHFqGhFenA" alt="Priya" class="w-9 h-9 rounded-full object-cover border-2 border-secondary-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMuR5KqF0KDq68GjGWC15ISnYRspPKuuhyyTdI0LbvFtv4-3WOIs_HYuWUYth9B4v8QSK5JlYp3HHysk1cYa8kK1Lnw3t-UTXbJXjZNgQGGLM_UKho5RanFKl8FNVN_c53B9ovVsfKnNFwNWjKA4AguwEyAfaCauT6wt5UhFFWRFVBkvouQJBT7Z0dBlx1EqTO3giAaJawH8h3T2hu_S53z3SAe-09F8-O86ps_MsVaZYwPcGB5g" alt="Rohan" class="w-9 h-9 rounded-full object-cover border-2 border-secondary-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU2MR6vkSid_cUVk0lSx6DgkF67yosjY8_-EUAWDy9on3Trlkvpe9Yw28Qe8VvaXD-_RsRiqAta-fEook4GNy3L0Xqqyc6C7y1FY0BPgRT-8C5As9YsZF-VMCkQ_-H0FbfRR8XwkwK5kV3HgnTwPdYxIxar_xFOKLHKhKweU4i8J6PA-U8-AqBzlxZwo9fQ7BdS_3tDIMUcyGz6-bQPOouSiK4NSAnTrynw0WyiDOZ-YWzcckb" alt="Meera" class="w-9 h-9 rounded-full object-cover border-2 border-secondary-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1to00B2OCV8Imq_ux15aaWySeylcwTCjwZOr9G95ei1I6K5RKyYvgzMJnK6qLWzuJAU7hXJqZSDobT122eDUGX21XGMcrp1ldV-3JUtwY__8HmloRaVvFNafGM7UM0QU3EFJPxXGZXWimYc85AM5TDakcYbuhg6nHanxRWmOJZaDagO74apOt6ejj41JEdbKSTEFhltDXqVS_bPKrtR0iIGz9GwMh5_a5jjnyuDmh6P0DDiCTJg" alt="Kabir" class="w-9 h-9 rounded-full object-cover border-2 border-secondary-container">
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-on-secondary-container font-label text-label-sm whitespace-nowrap">6 expenses</span>
+          </div>
+        </div>
+
+        <!-- Personal Balance Strip -->
+        <div class="bg-surface-container-lowest rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined">arrow_downward</span>
+            </span>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Your net balance</p>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-success tabular-nums">You are owed ₹6,430</p>
+            </div>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-gutter-base rounded-full bg-primary-soft text-on-primary-soft font-label text-label-lg inline-flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-lg">Settle up</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Group Balances -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Who owes &amp; who is owed</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">5 friends</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <!-- COMPONENT: card-interactive-2 -->
+          <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[60px] bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt7Nd3L07TUZKvmtM4b78E4VRsDdYEPDH-jXPatW4uh7oDjxmU4JSdqoEmtVJrHQopBKMcfPqTACN_iugvSe_SYhYn4ixd3B_HHIzlpZh9rIF2Ln_4YykexrjE-76hgSCaLfFAmRwn9wtBWaJR27YL0oiJFZLxlaxeZnCvUGsXX1L3kSsVMhYRYtYS5PyPrOxrsKHIWhmf_NcgxY5Tzewn0IgIXBNWjyn6g051X9ptVhco2-WH7Q" alt="Aarav" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Aarav <span class="text-primary">(You)</span></p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid ₹11,400</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-lg tabular-nums shrink-0">+₹6,430 owed</span>
+          </button>
+
+          <button type="button" class="w-full min-h-[60px] bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoW0S8AFWOZuZtcRJxE-FDFbLJVj2Mj9dNG3voRs7CnDM16VxoiYJNAoW6GKIp_64UrUa3DuBEj4Vrc6ZFR0HsRVaK2Mdi6B-OLvU6gyVyVM-0wr4NEdBZuTX70lv7VhwQiNqTnPHm3rELbfecxtWjOG5kFgzqzPGMY1DNKfZ8PFtk20IQtWAZXrKPouHwSLYlykKvuf8R9csfB9BgILicNDRWrBoIswwsPn34rVIrlHFqGhFenA" alt="Priya" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Priya</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid ₹6,200</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-lg tabular-nums shrink-0">+₹1,230 owed</span>
+          </button>
+
+          <button type="button" class="w-full min-h-[60px] bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMuR5KqF0KDq68GjGWC15ISnYRspPKuuhyyTdI0LbvFtv4-3WOIs_HYuWUYth9B4v8QSK5JlYp3HHysk1cYa8kK1Lnw3t-UTXbJXjZNgQGGLM_UKho5RanFKl8FNVN_c53B9ovVsfKnNFwNWjKA4AguwEyAfaCauT6wt5UhFFWRFVBkvouQJBT7Z0dBlx1EqTO3giAaJawH8h3T2hu_S53z3SAe-09F8-O86ps_MsVaZYwPcGB5g" alt="Rohan" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Rohan</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid ₹3,450</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-lg tabular-nums shrink-0">Owes ₹1,520</span>
+          </button>
+
+          <button type="button" class="w-full min-h-[60px] bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU2MR6vkSid_cUVk0lSx6DgkF67yosjY8_-EUAWDy9on3Trlkvpe9Yw28Qe8VvaXD-_RsRiqAta-fEook4GNy3L0Xqqyc6C7y1FY0BPgRT-8C5As9YsZF-VMCkQ_-H0FbfRR8XwkwK5kV3HgnTwPdYxIxar_xFOKLHKhKweU4i8J6PA-U8-AqBzlxZwo9fQ7BdS_3tDIMUcyGz6-bQPOouSiK4NSAnTrynw0WyiDOZ-YWzcckb" alt="Meera" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Meera</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid ₹2,200</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-lg tabular-nums shrink-0">Owes ₹2,770</span>
+          </button>
+
+          <button type="button" class="w-full min-h-[60px] bg-surface-container-lowest border border-outline-variant rounded-xl px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1to00B2OCV8Imq_ux15aaWySeylcwTCjwZOr9G95ei1I6K5RKyYvgzMJnK6qLWzuJAU7hXJqZSDobT122eDUGX21XGMcrp1ldV-3JUtwY__8HmloRaVvFNafGM7UM0QU3EFJPxXGZXWimYc85AM5TDakcYbuhg6nHanxRWmOJZaDagO74apOt6ejj41JEdbKSTEFhltDXqVS_bPKrtR0iIGz9GwMh5_a5jjnyuDmh6P0DDiCTJg" alt="Kabir" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Kabir</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Paid ₹1,600</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-lg tabular-nums shrink-0">Owes ₹3,370</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent Expenses -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Recent expenses</h2>
+          <button type="button" class="min-h-[44px] px-gutter-sm font-label text-label-lg text-primary">See all</button>
+        </div>
+
+        <!-- COMPONENT: list-two-line -->
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-surface-container-lowest border border-outline-variant rounded-2xl divide-y divide-outline-variant overflow-hidden">
+          <li class="min-h-[68px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">restaurant</span>
+              </span>
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Baga Beach Shack Dinner</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Paid by Aarav · Split 5 ways</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹4,850</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Today</p>
+            </div>
+          </li>
+
+          <li class="min-h-[68px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">villa</span>
+              </span>
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Anjuna Villa (3 nights)</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Paid by Aarav · Split 5 ways</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹12,000</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Oct 19</p>
+            </div>
+          </li>
+
+          <li class="min-h-[68px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span aria-hidden="true" class="w-11 h-11 rounded-xl bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">two_wheeler</span>
+              </span>
+              <div>
+                <p data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Scooter Rentals (5×)</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Paid by Priya · Split 5 ways</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹3,500</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Oct 19</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Sticky Big Add Expense CTA -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-gutter-page py-gutter-md">
+      <div class="max-w-md mx-auto">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full h-14 px-gutter-md rounded-full bg-primary-container text-on-primary-container font-headline text-title-md flex items-center justify-between hover:bg-primary active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+          <span aria-hidden="true" class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+          <span data-design-text-token="title-md">Add expense</span>
+          <span aria-hidden="true" class="w-10 h-10 flex items-center justify-center opacity-80 shrink-0">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

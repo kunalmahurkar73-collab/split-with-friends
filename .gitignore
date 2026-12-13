@@ -1,0 +1,23 @@
+# Personal agent and editor settings
+AGENTS.md
+CLAUDE.md
+.codex/
+.claude/
+.vscode/
+.idea/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Local browser evidence may include personal browser details
+tests/screenshots/
+
+# Operating system files
+.DS_Store
+Thumbs.db
