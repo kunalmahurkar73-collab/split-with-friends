@@ -1,0 +1,13 @@
+# Status — 13 December 2026
+- Built: trips, your name/You labels, friends, whole-rupee expenses, edits/deletion, balances, and settlement suggestions.
+- Storage: this browser only; no login or online trip sharing yet.
+- Live link: no public deployment yet. Local app: http://127.0.0.1:5173/ while its server is running.
+- GitHub: https://github.com/kunalmahurkar73-collab/split-with-friends (public).
+- Automated calculation and identity checks pass, including 200 settlement cases.
+- Browser checks 1–2 passed; screenshots are saved locally. Checks 3–8 remain unfinished after browser controls failed.
+- Test Goa on port 5174 still needs cleanup; do not remove personal trips on port 5173.
+- Open issue: question marks appear in some identity labels; fix punctuation and retest.
+- Next: finish all checks in ACCEPTANCE.md, capture evidence, remove test trips, and test on a phone.
+- Then deploy the app to Vercel; later connect Supabase for shared trips across phones.
+- Commit authors were rewritten to Kunal Mahurkar/class account; verify GitHub attribution after sync.
+- Personal Codex/editor settings and browser screenshots stay local and are ignored by Git.
