@@ -5,7 +5,7 @@
 - Public connection key only; direct table access is blocked and the database validates each trip code.
 - Online API and database security checks passed; the test fixture was cleaned up.
 - Local preview: http://127.0.0.1:5173/ (this computer only).
-- No public deployment yet; deploy to Vercel for phone-to-phone links.
+- Live app: https://split-with-friends-smoky.vercel.app/ (Vercel auto-deploys main).
 - Browser remembers links/identity only; old local-only trip data remains untouched.
 - Overview refreshes every 20 seconds; stale writes require refresh rather than overwrite.
 - Next: complete visible browser acceptance checks and physical-phone testing.
